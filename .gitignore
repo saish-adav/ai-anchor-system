@@ -1,0 +1,27 @@
+# Byte-compiled / cache
+__pycache__/
+*.py[cod]
+
+# Lambda zip packages
+*.zip
+
+# Virtual environments
+.venv/
+env/
+venv/
+
+# Secrets and config
+.env
+*.env
+
+# Temporary / system files
+.DS_Store
+Thumbs.db
+*.log
+
+# Optional: ignore large S3 output folders
+s3/audio/
+s3/video/
+s3/inputs/
+s3/assets/
+s3/scripts/

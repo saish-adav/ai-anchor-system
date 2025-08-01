@@ -1,0 +1,91 @@
+{
+  "Comment": "AI Anchor System State Machine",
+  "StartAt": "OCR Agent",
+  "States": {
+    "OCR Agent": {
+      "Type": "Task",
+      "Resource": "arn:aws:lambda:ap-south-1:767397815141:function:ocr_agent_lambda",
+      "ResultPath": "$.ocrResult",
+      "Parameters": {
+        "bucket": "ai-anchor-system-bucket1",
+        "s3_key.$": "$.s3_key"
+      },
+      "Next": "Script Agent"
+    },
+    "Script Agent": {
+      "Type": "Task",
+      "Resource": "arn:aws:lambda:ap-south-1:767397815141:function:script_agent_lambda",
+      "ResultPath": "$.scriptResult",
+      "Parameters": {
+        "bucket": "ai-anchor-system-bucket1",
+        "output_file.$": "$.ocrResult.output_file"
+      },
+      "Next": "Polly Agent"
+    },
+    "Polly Agent": {
+      "Type": "Task",
+      "Resource": "arn:aws:lambda:ap-south-1:767397815141:function:long_polly_agent_lambda",
+      "ResultPath": "$.pollyResult",
+      "Parameters": {
+        "bucket": "ai-anchor-system-bucket1",
+        "script_key.$": "$.scriptResult.output_key"
+      },
+      "Next": "Video Agent"
+    },
+    "Video Agent": {
+      "Type": "Task",
+      "Resource": "arn:aws:lambda:ap-south-1:767397815141:function:video_agent_lambda",
+      "ResultPath": "$.videoResult",
+      "Parameters": {
+        "bucket": "ai-anchor-system-bucket1",
+        "audio_key.$": "$.pollyResult.audio_key",
+        "script_key.$": "$.pollyResult.script_key",
+        "image_key.$": "$.image_key"
+      },
+      "Next": "Validator Agent"
+    },
+    "Validator Agent": {
+      "Type": "Task",
+      "Resource": "arn:aws:lambda:ap-south-1:767397815141:function:validator_agent_lambda",
+      "ResultPath": "$.validatorResult",
+      "Parameters": {
+        "video_key.$": "$.videoResult.video_key"
+      },
+      "Retry": [
+        {
+          "ErrorEquals": [
+            "States.ALL"
+          ],
+          "IntervalSeconds": 5,
+          "MaxAttempts": 3,
+          "BackoffRate": 2
+        }
+      ],
+      "Catch": [
+        {
+          "ErrorEquals": [
+            "States.ALL"
+          ],
+          "ResultPath": "$.error",
+          "Next": "FailState"
+        }
+      ],
+      "Next": "Delivery Agent"
+    },
+    "Delivery Agent": {
+      "Type": "Task",
+      "Resource": "arn:aws:lambda:ap-south-1:767397815141:function:delivery_agent_lambda",
+      "ResultPath": "$.deliveryResult",
+      "Parameters": {
+        "video_key.$": "$.videoResult.video_key",
+        "expiry_seconds.$": "$.expiry_seconds"
+      },
+      "End": true
+    },
+    "FailState": {
+      "Type": "Fail",
+      "Error": "VideoValidationFailed",
+      "Cause": "Video not found in S3 after retries."
+    }
+  }
+}
