@@ -4,18 +4,18 @@ This project automates the creation of AI-generated news anchor videos from PDF 
 
 ---
 
-## 🚀 Features
+## Features
 
-- 📄 Extracts text from PDFs using **Amazon Textract**
-- 🧠 Generates spoken scripts using **LLMs** (Claude or Gemini via Vertex AI)
-- 🗣️ Converts text to speech using **Amazon Polly**
-- 🎥 Creates anchor videos using **D-ID API** (or HeyGen alternative)
-- 🗃️ Uses **Amazon S3** for storing all inputs and outputs
-- ⚙️ Entire pipeline is orchestrated using **AWS Step Functions** and **Lambda**
+- Extracts text from PDFs using **Amazon Textract**
+- Generates spoken scripts using **LLMs** (Claude or Gemini via Vertex AI)
+- Converts text to speech using **Amazon Polly**
+- Creates anchor videos using **D-ID API** (or HeyGen alternative)
+- Uses **Amazon S3** for storing all inputs and outputs
+- Entire pipeline is orchestrated using **AWS Step Functions** and **Lambda**
 
 ---
 
-## 🧱 Architecture Overview
+## Architecture Overview
 
 S3 (PDF Newsletter)
 ↓
@@ -33,7 +33,7 @@ Final Video in S3
 
 ---
 
-## 📂 Project Structure
+## Project Structure
 
 ai-anchor-system/
 ├── lambdas/ # All AWS Lambda functions
@@ -55,7 +55,7 @@ ai-anchor-system/
 
 ---
 
-## 🔧 Technologies Used
+## Technologies Used
 
 | Tool / Service       | Purpose                                  |
 |----------------------|------------------------------------------|
@@ -70,7 +70,7 @@ ai-anchor-system/
 
 ---
 
-## 📁 Sample Flow
+## Sample Flow
 
 1. Upload a PDF to `inputs/`
 2. OCR Agent extracts text → saved in `scripts/`
@@ -81,7 +81,7 @@ ai-anchor-system/
 
 ---
 
-## 🛠 Setup (Optional If Re-deploying)
+## Setup (Optional If Re-deploying)
 
 1. Create S3 bucket and folder structure
 2. Deploy Lambda functions under `lambdas/`
@@ -90,7 +90,7 @@ ai-anchor-system/
 
 ---
 
-## 🧑‍💻 Author
+## Author
 
 **Saish Adav**  
 Cloud Intern | AI Project Developer  
@@ -98,6 +98,6 @@ Cloud Intern | AI Project Developer
 
 ---
 
-## 📌 Status
+## Status
 
-✅ **Completed** – ready for demo, academic submission, or portfolio.
+**Completed** – ready for demo, academic submission, or portfolio.
